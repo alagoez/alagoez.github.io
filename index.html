@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmet Alperen Alagöz</title>
+  <meta name="description" content="Mechatronics &amp; AI Engineer · AI products, agents, MCP & automations">
+  <meta property="og:title" content="Ahmet Alperen Alagöz">
+  <meta property="og:description" content="Mechatronics &amp; AI Engineer · AI products, agents, MCP & automations">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://alperenalagoz.me/assets/photo.jpg">
+  <meta property="og:url" content="https://alperenalagoz.me/">
+  <link rel="canonical" href="https://alperenalagoz.me/">
+
+  <script>
+    // pick language before paint: saved choice > browser language > English
+    (function () {
+      var l = "en";
+      try { l = localStorage.getItem("lang") || (navigator.language || "").toLowerCase().indexOf("tr") === 0 && "tr" || "en"; } catch (e) {}
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.lang = l;
+      document.documentElement.setAttribute("data-view", location.hash === "#mechatronics" ? "mech" : "ai");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e5e7eb; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      font-family: "PT Serif", Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h6, p, ul { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
+    ul { list-style: none; }
+    a { color: inherit; text-decoration: inherit; }
+    button { font: inherit; color: inherit; background: none; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #3a3a3a; outline-offset: 2px; border-radius: 4px; }
+    img, svg { display: block; vertical-align: middle; }
+
+    /* language switching */
+    html[data-lang="en"] .tr, html[data-lang="tr"] .en { display: none !important; }
+
+    main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1rem; color: #3a3a3a; }
+
+    .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; font-size: 1.7rem; line-height: 1.5; }
+
+    /* top bar */
+    .top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .avatar { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; }
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .reach {
+      padding: 0 14px; font-size: .75rem; line-height: 1rem; border: 1px solid #dfdfdf; height: 25px;
+      display: flex; align-items: center; justify-content: center; font-weight: 500; border-radius: 32px;
+      transition: border-color .3s ease-in-out;
+    }
+    .reach:hover { border-color: #bdbdbd; }
+    .reach svg { width: 1em; height: 1em; margin-left: 2px; }
+    .lang-btn { padding: 0 10px; gap: 4px; }
+    .lang-btn span { color: #a3a3a3; transition: color .2s; }
+    html[data-lang="en"] .lang-btn .l-en, html[data-lang="tr"] .lang-btn .l-tr { color: #3a3a3a; font-weight: 700; }
+
+    /* hero */
+    .hero { padding-top: 1.25rem; }
+    .role { font-size: 1rem; font-weight: 500; }
+    .intro { margin-top: 16px; }
+    .intro p { line-height: 30px; font-size: 15px; }
+    .intro p + p { margin-top: .5rem; }
+    .intro p.gap { margin-top: 1rem; }
+    @media (min-width: 1280px) { .intro { max-width: 35rem; } }
+
+    .tag {
+      margin-left: 4px; white-space: nowrap; display: inline; border: 1px solid #EBEBEB;
+      font-size: 13px; border-radius: .375rem; padding: 3px 5px;
+    }
+    .tag svg { display: inline; width: 13px; height: 13px; vertical-align: -1px; margin-left: 1px; }
+
+    .strike { position: relative; text-decoration: line-through; margin-right: .25rem; }
+    .strike .over {
+      position: absolute; top: -1.5rem; left: 0; color: #9333ea; transform: rotate(-4deg);
+      text-decoration: none; white-space: nowrap; display: inline-block;
+    }
+
+    .heading { padding-top: 2rem; margin-bottom: .875rem; }
+
+    /* view switch: AI portfolio / mechatronics CV */
+    html[data-view="ai"] .v-mech, html[data-view="mech"] .v-ai { display: none !important; }
+    .views { display: inline-flex; gap: 4px; margin-top: 14px; padding: 3px; border: 1px solid #ebebeb; border-radius: 32px; }
+    .views button { height: 25px; padding: 0 14px; border-radius: 32px; font-size: .75rem; font-weight: 500; color: #8a8a8a; transition: all .2s ease-in-out; }
+    .views button:hover { color: #3a3a3a; }
+    html[data-view="ai"] .views [data-v="ai"], html[data-view="mech"] .views [data-v="mech"] { background: #3a3a3a; color: #fff; }
+
+    /* cv rows */
+    .row { margin-bottom: .875rem; }
+    .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .row-title { font-size: 1.05rem; }
+    .row-date { font-size: 13px; color: #8a8a8a; white-space: nowrap; }
+    .row p { font-size: 15px; }
+    .when { font-size: 13px; color: #8a8a8a; margin-left: 8px; white-space: nowrap; }
+    .skill { margin-bottom: .6rem; font-size: 15px; line-height: 30px; }
+    .skill b { font-weight: 400; display: block; line-height: 1.5; margin-bottom: 2px; }
+    .skill .tag { display: inline-block; line-height: 1.25; margin: 0 4px 6px 0; }
+
+    /* works */
+    .work { margin-bottom: .75rem; }
+    .work-title {
+      width: max-content; max-width: 100%; font-size: 1.1rem; line-height: 1.75rem; margin-bottom: .25rem;
+      display: flex; align-items: center;
+    }
+    a.work-title { text-decoration: underline; text-underline-offset: 2px; }
+    .work-title svg { width: 16px; height: 16px; margin-top: 3px; }
+    .work p { font-size: 15px; }
+    .bullets { margin-left: 1rem; margin-top: .25rem; }
+    @media (min-width: 768px) { .bullets { margin-left: 2rem; } }
+    .bullets li { display: flex; gap: .5rem; font-size: 15px; }
+    .shot { margin: .625rem 0 1.25rem; border: 1px solid #ebebeb; border-radius: 8px; overflow: hidden; background: #fafafa; }
+    .shot img { width: 100%; height: auto; }
+    .sq { width: 7px; height: 6px; margin-top: 6px; background: #c5c4c4; flex-shrink: 0; position: relative; top: 3px; }
+
+    /* github calendar */
+    .gh { width: 100%; margin-top: 1rem; display: flex; justify-content: center; border: 1px solid #dfdfdf; border-radius: 10px; padding: 1.25rem; }
+    .gh-inner { width: 100%; }
+    .cal { display: flex; flex-direction: column; gap: 8px; font-size: 14px; max-width: 100%; }
+    .cal svg { width: 100%; height: auto; }
+    .cal footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; white-space: nowrap; }
+    .legend { display: flex; align-items: center; gap: 3px; }
+    .legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+    .gh-fallback { width: 100%; height: auto; }
+
+    /* connect */
+    .connect { padding: 2.5rem 0; }
+    .pills { display: flex; gap: .75rem; margin-top: .75rem; flex-wrap: wrap; }
+    .pill-wrap { display: flex; flex-direction: column; position: relative; gap: .75rem; align-items: center; justify-content: center; }
+    .pop {
+      position: absolute; top: -3.5rem; opacity: 0; transform: translateY(.25rem);
+      transition: all .3s ease-in-out; color: #fff; padding: .75rem; border-radius: 10px; pointer-events: none;
+    }
+    .pop svg { width: 1.2rem; height: 1.2rem; }
+    .pill-wrap:hover .pop { opacity: 1; transform: translateY(0); }
+    .pill {
+      transition: all .3s ease-in-out; padding: 0 14px; height: 28px; display: flex; align-items: center;
+      justify-content: center; border-radius: 2rem; background: #fafafa;
+    }
+    .pill span { padding-top: .5px; font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+    .pill:hover { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path fill="currentColor" d="M18.25 15.5a.75.75 0 0 1-.75-.75V7.56L7.28 17.78a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L16.44 6.5H9.25a.75.75 0 0 1 0-1.5h9a.75.75 0 0 1 .75.75v9a.75.75 0 0 1-.75.75Z"/></symbol>
+</svg>
+<section>
+<main>
+  <div class="top">
+    <img class="avatar" src="assets/photo.jpg" alt="Ahmet Alperen Alagöz" width="90" height="90">
+    <div class="top-right">
+      <button class="reach lang-btn" id="lang-btn" type="button" aria-label="Switch language / Dili değiştir">
+        <span class="l-en">EN</span><span aria-hidden="true">/</span><span class="l-tr">TR</span>
+      </button>
+      <a class="reach" href="https://www.linkedin.com/in/alperen-alag%C3%B6z-876886266/" target="_blank" rel="noopener">
+        <span class="en">Reach out</span><span class="tr">Ulaş</span><svg><use href="#arr"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <section>
+    <div class="hero">
+      <div>
+        <h1 class="serif">Ahmet Alperen Alagöz</h1>
+        <h6 class="role"><span class="en">Mechatronics &amp; AI Engineer</span><span class="tr">Mekatronik &amp; Yapay Zekâ Mühendisi</span></h6>
+        <div class="views" role="group" aria-label="View">
+          <button type="button" data-v="ai"><span class="en">AI Portfolio</span><span class="tr">Yapay Zekâ Portfolyosu</span></button>
+          <button type="button" data-v="mech"><span class="en">Mechatronics CV</span><span class="tr">Mekatronik CV</span></button>
+        </div>
+      </div>
+      <div class="intro v-ai">
+        <p class="en">Hi there, I’m <span class="tag">Alperen</span> and I'm a mechatronics &amp; AI engineer who turns ideas into AI products people actually pay for, from YouTube analytics tools with paying users to <span class="tag">AI agents</span>, automations and an <span class="tag">MCP server</span> that lets Claude work inside a real CRM.</p>
+        <p class="tr">Merhaba, ben <span class="tag">Alperen</span>, bir mekatronik &amp; yapay zekâ mühendisiyim. Fikirleri insanların gerçekten para ödediği yapay zekâ ürünlerine dönüştürüyorum: ücretli kullanıcıları olan YouTube analiz araçlarından <span class="tag">yapay zekâ ajanlarına</span>, otomasyonlara ve Claude'un gerçek bir CRM'in içinde çalışmasını sağlayan bir <span class="tag">MCP sunucusuna</span> kadar.</p>
+
+        <p class="en">I also grew <span class="tag">@2diffpov</span>, an AI &amp; business Instagram account, to <span class="tag">100K followers</span>. That taught me how to explain AI so people actually get it, and how to put a product in front of a real audience.</p>
+        <p class="tr">Ayrıca yapay zekâ ve iş dünyası üzerine içerik ürettiğim <span class="tag">@2diffpov</span> Instagram hesabını <span class="tag">100K takipçiye</span> ulaştırdım. Bu bana yapay zekâyı insanların gerçekten anlayacağı şekilde anlatmayı ve bir ürünü gerçek bir kitlenin önüne koymayı öğretti.</p>
+
+        <p class="gap en">I build with <span class="tag">Claude Code</span> every day (2,000+ commits), measure instead of guessing, and ship fast. Before AI, I worked on robot cell simulations at FANUC. Based in Istanbul, open to remote roles in EU time zones.</p>
+        <p class="gap tr">Her gün <span class="tag">Claude Code</span> ile geliştiriyorum (2.000+ commit), tahmin etmek yerine ölçüyorum ve hızlı teslim ediyorum. Yapay zekâdan önce FANUC'ta robot hücresi simülasyonları üzerinde çalıştım. İstanbul'dayım, AB saat dilimlerinde remote rollere açığım.</p>
+      </div>
+      <div class="intro v-mech">
+        <p class="en">Before AI, I was building robots. I studied <span class="tag">Mechatronics Engineering</span> on a full scholarship and trained on <span class="tag">FANUC</span> industrial robots: programming, cell simulation in ROBOGUIDE and R-30iB controller maintenance.</p>
+        <p class="tr">Yapay zekâdan önce robot yapıyordum. <span class="tag">Mekatronik Mühendisliği</span> bölümünü tam burslu okudum ve <span class="tag">FANUC</span> endüstriyel robotları üzerine eğitim aldım: programlama, ROBOGUIDE ile hücre simülasyonu ve R-30iB kontrolcü bakımı.</p>
+        <p class="en">At Moritech I rotated through the whole lifecycle of a robot project, from <span class="tag">SolidWorks</span> drawings and electrical panels to assembly on the shop floor. That habit of testing things in the real world is what I bring to AI today.</p>
+        <p class="tr">Moritech'te bir robot projesinin tüm yaşam döngüsünde çalıştım: <span class="tag">SolidWorks</span> çizimlerinden elektrik panolarına ve atölyede montaja kadar. Bugün yapay zekâya taşıdığım şey de bu: işleri gerçek dünyada test etme alışkanlığı.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-ai">
+    <div class="heading"><h1 class="serif"><span class="en">Some of my Works</span><span class="tr">Yaptığım bazı işler</span></h1></div>
+    <div>
+
+      <div class="work">
+        <a class="work-title" href="https://www.nichle.com/" target="_blank" rel="noopener">Nichle<svg><use href="#arr"/></svg></a>
+        <p class="en">A YouTube <span class="tag">niche research SaaS</span> and Chrome extension for faceless and automation channels (handed over to a new owner when we closed the company).</p>
+        <p class="tr">Faceless ve otomasyon kanalları için YouTube <span class="tag">niş araştırma SaaS'ı</span> ve Chrome eklentisi (şirketi kapattığımız için devredildi).</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Outlier scores, niche analyses and revenue estimates</span></li>
+          <li class="tr"><span class="sq"></span> <span>Outlier skorları, niş analizleri ve gelir tahminleri</span></li>
+          <li class="en"><span class="sq"></span> <span>Chrome extension bringing the same data directly onto youtube.com</span></li>
+          <li class="tr"><span class="sq"></span> <span>Aynı verileri doğrudan youtube.com'a taşıyan Chrome eklentisi</span></li>
+          <li class="en"><span class="sq"></span> <span>Embedding similarity search with PostgreSQL / pgvector · Next.js, Stripe</span></li>
+          <li class="tr"><span class="sq"></span> <span>PostgreSQL / pgvector ile embedding benzerlik araması · Next.js, Stripe</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/nichle.jpg" alt="Nichle screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <a class="work-title" href="https://parsomen.app" target="_blank" rel="noopener">Parşömen<svg><use href="#arr"/></svg></a>
+        <p class="en">A production <span class="tag">legal AI</span> for Turkish lawyers that searches court decisions and drafts reports with cited sources.</p>
+        <p class="tr">Türk avukatlar için mahkeme kararlarında arama yapan ve kaynak gösteren raporlar hazırlayan, canlıda çalışan bir <span class="tag">hukuk yapay zekâsı</span>.</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Hybrid RAG over ~10.5M court decisions with self-hosted e5 embeddings</span></li>
+          <li class="tr"><span class="sq"></span> <span>Self-hosted e5 embedding'leriyle ~10,5 milyon karar üzerinde hibrit RAG</span></li>
+          <li class="en"><span class="sq"></span> <span>Evaluation sets showed a "better" hybrid search lowered accuracy from 86.7% to 80.5%, so I changed the design based on data</span></li>
+          <li class="tr"><span class="sq"></span> <span>Değerlendirme setleri, "daha iyi" sanılan hibrit aramanın doğruluğu %86,7'den %80,5'e düşürdüğünü gösterdi; tasarımı veriye göre değiştirdim</span></li>
+          <li class="en"><span class="sq"></span> <span>Citation checks, personal data (PII) masking and per-report token cost limits</span></li>
+          <li class="tr"><span class="sq"></span> <span>Atıf kontrolü, kişisel veri maskeleme ve rapor başına token maliyet limiti</span></li>
+          <li class="en"><span class="sq"></span> <span>Written in <span class="tag">TypeScript</span> with Next.js, Claude API and Docker</span></li>
+          <li class="tr"><span class="sq"></span> <span><span class="tag">TypeScript</span> ile; Next.js, Claude API ve Docker</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/parsomen-desktop.png" alt="Parşömen screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <span class="work-title">AltaSniper</span>
+        <p class="en">An <span class="tag">AI agent</span> that researches leads, then writes and sends outbound emails.</p>
+        <p class="tr">Potansiyel müşterileri araştıran, ardından outbound e-postaları yazıp gönderen bir <span class="tag">yapay zekâ ajanı</span>.</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Tool calling with schema-validated outputs</span></li>
+          <li class="tr"><span class="sq"></span> <span>Şema doğrulamalı çıktılarla tool calling</span></li>
+          <li class="en"><span class="sq"></span> <span>Retries and a circuit breaker so failures stop loudly instead of silently</span></li>
+          <li class="tr"><span class="sq"></span> <span>Hatalar sessizce geçmesin diye yeniden deneme ve circuit breaker</span></li>
+          <li class="en"><span class="sq"></span> <span>Written without an agent framework, in <span class="tag">Python</span></span></li>
+          <li class="tr"><span class="sq"></span> <span>Ajan framework'ü kullanmadan, <span class="tag">Python</span> ile yazıldı</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/altasniper-desktop.png" alt="AltaSniper screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <a class="work-title" href="https://www.nrcai.net/" target="_blank" rel="noopener">NRC.ai<svg><use href="#arr"/></svg></a>
+        <p class="en">An AI platform that analyzes YouTube videos in seconds: <span class="tag">viral potential score</span>, retention strategies, hook analysis and SEO suggestions.</p>
+        <p class="tr">YouTube videolarını saniyeler içinde analiz eden yapay zekâ platformu: <span class="tag">viral potansiyel skoru</span>, izlenme süresi stratejileri, hook analizi ve SEO önerileri.</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>98+ users · ~$2,000 monthly revenue</span></li>
+          <li class="tr"><span class="sq"></span> <span>98+ kullanıcı · aylık ~2.000 $ gelir</span></li>
+          <li class="en"><span class="sq"></span> <span>Built as a Chrome extension and web dashboard</span></li>
+          <li class="tr"><span class="sq"></span> <span>Chrome eklentisi ve web paneli olarak geliştirildi</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/nrc-desktop.png" alt="NRC.ai screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <a class="work-title" href="https://www.vidkingai.com/" target="_blank" rel="noopener">Vidking AI<svg><use href="#arr"/></svg></a>
+        <p class="en">An AI tool that analyzes YouTube <span class="tag">video transcripts</span> and generates new video variations in the creator's own style.</p>
+        <p class="tr">YouTube <span class="tag">video transkriptlerini</span> analiz edip içerik üreticisinin kendi tarzında yeni video varyasyonları üreten yapay zekâ aracı.</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>50+ users · $450 monthly revenue</span></li>
+          <li class="tr"><span class="sq"></span> <span>50+ kullanıcı · aylık 450 $ gelir</span></li>
+          <li class="en"><span class="sq"></span> <span>Hook suggestions, Shorts ideas and originality scoring</span></li>
+          <li class="tr"><span class="sq"></span> <span>Hook önerileri, Shorts fikirleri ve özgünlük puanlaması</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/vidking-desktop.png" alt="Vidking AI screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <a class="work-title" href="https://www.suzgecai.com/" target="_blank" rel="noopener">Süzgeç.ai<svg><use href="#arr"/></svg></a>
+        <p class="en">A <span class="tag">learning platform</span> that turned PDF, video and audio into notes, flashcards, summaries and quizzes (discontinued).</p>
+        <p class="tr">PDF, video ve sesi notlara, bilgi kartlarına, özetlere ve testlere dönüştüren bir <span class="tag">öğrenme platformu</span> (kapatıldı).</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>40+ users · 4th of ~30 projects in a startup competition</span></li>
+          <li class="tr"><span class="sq"></span> <span>40+ kullanıcı · bir girişim yarışmasında ~30 proje arasında 4.</span></li>
+          <li class="en"><span class="sq"></span> <span>Explore feed for sharing notes, SP points and leaderboard</span></li>
+          <li class="tr"><span class="sq"></span> <span>Not paylaşımı için keşfet akışı, SP puanları ve liderlik tablosu</span></li>
+          <li class="en"><span class="sq"></span> <span>Structured JSON outputs with Gemini, text-to-speech, OCR</span></li>
+          <li class="tr"><span class="sq"></span> <span>Gemini ile yapılandırılmış JSON çıktıları, text-to-speech, OCR</span></li>
+          <li class="en"><span class="sq"></span> <span>FastAPI backend with Redis/RQ workers, web and mobile app</span></li>
+          <li class="tr"><span class="sq"></span> <span>Redis/RQ worker'lı FastAPI backend, web ve mobil uygulama</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/suzgec-desktop.png" alt="Süzgeç.ai screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <span class="work-title">Alta Lead</span>
+        <p class="en">A Turkish <span class="tag">AI sales assistant</span> SaaS for SME websites that greets visitors 24/7, answers questions, captures warm leads and sends instant notifications (discontinued).</p>
+        <p class="tr">KOBİ web siteleri için ziyaretçileri 7/24 karşılayan, soruları yanıtlayan, sıcak lead toplayan ve anında bildirim gönderen Türkçe <span class="tag">yapay zekâ satış asistanı</span> SaaS'ı (kapatıldı).</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Turkish language support and KVKK-compliant · PayTR and WhatsApp integrations</span></li>
+          <li class="tr"><span class="sq"></span> <span>Türkçe dil desteği ve KVKK uyumu · PayTR ve WhatsApp entegrasyonları</span></li>
+          <li class="en"><span class="sq"></span> <span>Discontinued after falling short of expected traction in a crowded market</span></li>
+          <li class="tr"><span class="sq"></span> <span>Kalabalık bir pazarda beklenen ilgiyi göremeyince kapatıldı</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/altalead-desktop.png" alt="Alta Lead screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <span class="work-title">Walking.art</span>
+        <p class="en">A small web app that generates <span class="tag">pickup lines</span> with AI (discontinued).</p>
+        <p class="tr">Yapay zekâyla <span class="tag">tavlama sözleri</span> üreten küçük bir web uygulaması (kapatıldı).</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Built in 60 minutes, later shut down</span></li>
+          <li class="tr"><span class="sq"></span> <span>60 dakikada yapıldı, sonra kapatıldı</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/walking-desktop.png" alt="Walking.art screenshot" loading="lazy"></div>
+      </div>
+
+      <div class="work">
+        <span class="work-title">D2P</span>
+        <p class="en">A <span class="tag">streetwear brand</span> (@diff2pov) run as a single-drop social media marketing experiment.</p>
+        <p class="tr">Tek seferlik bir sosyal medya pazarlama deneyi olarak yürütülen <span class="tag">streetwear markası</span> (@diff2pov).</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Sold out the entire first series (2025)</span></li>
+          <li class="tr"><span class="sq"></span> <span>İlk serinin tamamı tükendi (2025)</span></li>
+        </ul>
+        <div class="shot"><img src="assets/projects/d2p-desktop.png" alt="D2P screenshot" loading="lazy"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="v-ai">
+    <div class="heading"><h1 class="serif"><span class="en">GitHub Contributions</span><span class="tr">GitHub Katkıları</span></h1></div>
+    <div class="gh">
+      <div class="gh-inner" id="gh-calendar">
+        <img class="gh-fallback" src="https://ghchart.rshah.org/alagoez" alt="GitHub contributions graph" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="v-mech">
+    <div class="heading"><h1 class="serif"><span class="en">Engineering Experience</span><span class="tr">Mühendislik Deneyimi</span></h1></div>
+    <div>
+      <div class="work">
+        <span class="work-title">FANUC<span class="when"><span class="en">Sep – Nov 2024</span><span class="tr">Eyl – Kas 2024</span></span></span>
+        <p class="en">Intern Engineer in <span class="tag">industrial robotics</span>.</p>
+        <p class="tr"><span class="tag">Endüstriyel robotik</span> alanında stajyer mühendis.</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Developed robot cell simulation projects in FANUC ROBOGUIDE</span></li>
+          <li class="tr"><span class="sq"></span> <span>FANUC ROBOGUIDE ile robot hücresi simülasyon projeleri geliştirdim</span></li>
+          <li class="en"><span class="sq"></span> <span>Completed FANUC Basic and Advanced robot programming training</span></li>
+          <li class="tr"><span class="sq"></span> <span>FANUC Temel ve İleri seviye robot programlama eğitimlerini tamamladım</span></li>
+          <li class="en"><span class="sq"></span> <span>Completed R-30iB controller electrical maintenance and troubleshooting training</span></li>
+          <li class="tr"><span class="sq"></span> <span>R-30iB kontrolcü elektrik bakım ve arıza giderme eğitimini tamamladım</span></li>
+        </ul>
+      </div>
+      <div class="work">
+        <span class="work-title">Moritech Robot Teknolojileri<span class="when"><span class="en">Sep – Oct 2023</span><span class="tr">Eyl – Eki 2023</span></span></span>
+        <p class="en">Intern Engineer in the <span class="tag">automation department</span>, rotating through every stage of a robot project.</p>
+        <p class="tr"><span class="tag">Otomasyon departmanında</span> stajyer mühendis; bir robot projesinin her aşamasında çalıştım.</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Designed robot parts and prepared CAD drawings in SolidWorks</span></li>
+          <li class="tr"><span class="sq"></span> <span>SolidWorks ile robot parçaları tasarladım ve teknik çizimlerini hazırladım</span></li>
+          <li class="en"><span class="sq"></span> <span>Built electrical control panels for robotic automation systems</span></li>
+          <li class="tr"><span class="sq"></span> <span>Robotik otomasyon sistemleri için elektrik kontrol panoları kurdum</span></li>
+          <li class="en"><span class="sq"></span> <span>Took part in robot manufacturing and assembly on the shop floor</span></li>
+          <li class="tr"><span class="sq"></span> <span>Atölyede robot üretimi ve montajında yer aldım</span></li>
+          <li class="en"><span class="sq"></span> <span>Supported purchasing and sales teams on supplier and customer processes</span></li>
+          <li class="tr"><span class="sq"></span> <span>Satın alma ve satış ekiplerine tedarikçi ve müşteri süreçlerinde destek verdim</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-mech">
+    <div class="heading"><h1 class="serif"><span class="en">Graduation Project</span><span class="tr">Bitirme Projesi</span></h1></div>
+    <div>
+      <div class="work">
+        <span class="work-title"><span class="en">Landmine Detection</span><span class="tr">Mayın Tespiti</span><span class="when"><span class="en">2024</span><span class="tr">2024</span></span></span>
+        <p class="en">An RC car simulation that detects landmines from <span class="tag">image data</span> with a neural network.</p>
+        <p class="tr">Bir RC araba simülasyonunda <span class="tag">görüntü verisinden</span> nöral ağ ile mayın tespiti.</p>
+        <ul class="bullets">
+          <li class="en"><span class="sq"></span> <span>Went through the full loop: collecting data, training, testing and improving the model</span></li>
+          <li class="tr"><span class="sq"></span> <span>Veri toplama, eğitim, test ve modeli iyileştirme döngüsünün tamamını yürüttüm</span></li>
+          <li class="en"><span class="sq"></span> <span>My first hands-on step into AI</span></li>
+          <li class="tr"><span class="sq"></span> <span>Yapay zekâya ilk uygulamalı adımım</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-mech">
+    <div class="heading"><h1 class="serif"><span class="en">Skills</span><span class="tr">Yetenekler</span></h1></div>
+    <div>
+      <div class="skill"><b><span class="en">Industrial Robotics</span><span class="tr">Endüstriyel Robotik</span></b><span class="tag">FANUC programming</span><span class="tag">ROBOGUIDE</span><span class="tag">R-30iB maintenance</span><span class="tag">Control panels</span><span class="tag">Robot assembly</span></div>
+      <div class="skill"><b><span class="en">CAD / CAE &amp; Embedded</span><span class="tr">CAD / CAE &amp; Gömülü</span></b><span class="tag">SolidWorks</span><span class="tag">CATIA V5</span><span class="tag">AutoCAD</span><span class="tag">ANSYS Workbench</span><span class="tag">STM32</span></div>
+      <div class="skill"><b><span class="en">Software &amp; Automation</span><span class="tr">Yazılım &amp; Otomasyon</span></b><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">REST APIs</span><span class="tag">LLM APIs</span></div>
+    </div>
+  </section>
+
+  <section class="v-mech">
+    <div class="heading"><h1 class="serif"><span class="en">Education</span><span class="tr">Eğitim</span></h1></div>
+    <div>
+      <div class="row">
+        <div class="row-head"><span class="row-title"><span class="en">B.Sc. Mechatronics Engineering · Istanbul Gelişim University</span><span class="tr">Mekatronik Mühendisliği (Lisans) · İstanbul Gelişim Üniversitesi</span></span><span class="row-date"><span class="en">2020 – 2024</span><span class="tr">2020 – 2024</span></span></div>
+        <p class="en">100% scholarship · GPA 3.19/4.00</p>
+        <p class="tr">%100 burslu · Not ortalaması 3.19/4.00</p>
+      </div>
+      <div class="row">
+        <div class="row-head"><span class="row-title"><span class="en">Associate Degree, AI-Powered Coding · Anadolu University</span><span class="tr">Ön Lisans, Yapay Zekâ Destekli Kodlama · Anadolu Üniversitesi</span></span><span class="row-date"><span class="en">2026 – Present</span><span class="tr">2026 – Devam ediyor</span></span></div>
+        <p class="en">Open Education</p>
+        <p class="tr">Açıköğretim</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v-mech">
+    <div class="heading"><h1 class="serif"><span class="en">Certificates &amp; Trainings</span><span class="tr">Sertifikalar &amp; Eğitimler</span></h1></div>
+    <div>
+        <ul class="bullets" style="margin-left:0">
+          <li class="en"><span class="sq"></span> <span>FANUC Robot Training, Basic &amp; Advanced Level (2024)</span></li>
+          <li class="tr"><span class="sq"></span> <span>FANUC Robot Eğitimi, Temel &amp; İleri Seviye (2024)</span></li>
+          <li class="en"><span class="sq"></span> <span>FANUC R-30iB Controller, Electrical Maintenance &amp; Troubleshooting (2024)</span></li>
+          <li class="tr"><span class="sq"></span> <span>FANUC R-30iB Kontrolcü, Elektrik Bakım &amp; Arıza Giderme (2024)</span></li>
+          <li class="en"><span class="sq"></span> <span>CATIA V5 &amp; ANSYS Workbench (2024)</span></li>
+          <li class="tr"><span class="sq"></span> <span>CATIA V5 &amp; ANSYS Workbench (2024)</span></li>
+          <li class="en"><span class="sq"></span> <span>STM32 Microcontroller Programming (2023)</span></li>
+          <li class="tr"><span class="sq"></span> <span>STM32 Mikrodenetleyici Programlama (2023)</span></li>
+          <li class="en"><span class="sq"></span> <span>Python Programming (2023)</span></li>
+          <li class="tr"><span class="sq"></span> <span>Python Programlama (2023)</span></li>
+          <li class="en"><span class="sq"></span> <span>Digital Career Camp, Engineering Track (2023)</span></li>
+          <li class="tr"><span class="sq"></span> <span>Dijital Kariyer Kampı, Mühendislik (2023)</span></li>
+        </ul>
+    </div>
+  </section>
+
+  <section class="connect">
+    <h1 class="serif"><span class="en">Connect</span><span class="tr">İletişim</span></h1>
+    <p class="en">You can contact me at <a href="mailto:aalperenalagoz@gmail.com"><span class="tag">here<svg><use href="#arr"/></svg></span></a> or grab my <a href="assets/Ahmet_Alperen_Alagoz_CV.pdf" target="_blank"><span class="tag">CV<svg><use href="#arr"/></svg></span></a></p>
+    <p class="tr">Bana <a href="mailto:aalperenalagoz@gmail.com"><span class="tag">buradan<svg><use href="#arr"/></svg></span></a> ulaşabilir ya da <a href="assets/Ahmet_Alperen_Alagoz_CV.pdf" target="_blank"><span class="tag">CV'mi<svg><use href="#arr"/></svg></span></a> indirebilirsin.</p>
+    <div class="pills">
+      <div class="pill-wrap">
+        <span class="pop" style="background-color:#0D1117;rotate:-10deg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>
+        <a class="pill" href="https://github.com/alagoez" target="_blank" rel="noopener"><span>Github</span></a>
+      </div>
+      <div class="pill-wrap">
+        <span class="pop" style="background-color:#0075B1;rotate:5deg" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.290 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></span>
+        <a class="pill" href="https://www.linkedin.com/in/alperen-alag%C3%B6z-876886266/" target="_blank" rel="noopener"><span>Linkedin</span></a>
+      </div>
+      <div class="pill-wrap">
+        <span class="pop" style="background-color:#C13584;rotate:10deg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></span>
+        <a class="pill" href="https://instagram.com/2diffpov" target="_blank" rel="noopener"><span>Instagram</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</section>
+
+<script>
+  // language toggle
+  document.getElementById("lang-btn").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-lang") === "tr" ? "en" : "tr";
+    document.documentElement.setAttribute("data-lang", next);
+    document.documentElement.lang = next;
+    try { localStorage.setItem("lang", next); } catch (e) {}
+  });
+
+  // AI portfolio / mechatronics CV switch (also reachable with #mechatronics)
+  document.querySelectorAll(".views button").forEach((b) => b.addEventListener("click", () => {
+    const v = b.dataset.v;
+    document.documentElement.setAttribute("data-view", v);
+    history.replaceState(null, "", v === "mech" ? "#mechatronics" : location.pathname + location.search);
+  }));
+
+  // GitHub contribution calendar in the style of react-activity-calendar; falls back to the image if the API fails.
+  const GITHUB_USERNAME = "alagoez";
+  (async () => {
+    const box = document.getElementById("gh-calendar");
+    try {
+      const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(GITHUB_USERNAME)}?y=last`);
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      const days = data.contributions || [];
+      if (!days.length) throw new Error("empty");
+      const colors = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+      const size = 12, gap = 3, label = 20;
+      const pad = new Date(days[0].date + "T00:00:00").getDay();
+      const weeks = Math.ceil((days.length + pad) / 7);
+      const w = weeks * (size + gap) - gap, h = label + 7 * (size + gap) - gap;
+      const mEn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const mTr = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+      let rects = "", texts = "", lastMonth = -1; const labels = [];
+      days.forEach((d, i) => {
+        const idx = i + pad, col = Math.floor(idx / 7), row = idx % 7;
+        const x = col * (size + gap), y = label + row * (size + gap);
+        rects += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="2" ry="2" fill="${colors[d.level] || colors[0]}"><title>${d.count} · ${d.date}</title></rect>`;
+        const m = new Date(d.date + "T00:00:00").getMonth();
+        if (row === 0 && m !== lastMonth && col < weeks - 2) { labels.push({ x, col, m }); lastMonth = m; }
+      });
+      labels.forEach((l, i) => {
+        const next = labels[i + 1];
+        if (next && next.col - l.col < 3) return; // skip a cramped first label like GitHub does
+        texts += `<text class="en" x="${l.x}" y="12" fill="#3a3a3a" font-size="14">${mEn[l.m]}</text><text class="tr" x="${l.x}" y="12" fill="#3a3a3a" font-size="14">${mTr[l.m]}</text>`;
+      });
+      const total = Object.values(data.total || {}).reduce((a, b) => a + b, 0);
+      const sw = colors.map(c => `<i style="background:${c}"></i>`).join("");
+      box.innerHTML = `<article class="cal">
+        <div style="max-width:100%;overflow-x:auto;overflow-y:hidden;padding-top:2px">
+          <svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="GitHub contributions calendar">${texts}${rects}</svg>
+        </div>
+        <footer>
+          <div><span class="en">${total} contributions in the last year</span><span class="tr">Son bir yılda ${total} katkı</span></div>
+          <div class="legend"><span class="en">Less</span><span class="tr">Az</span> ${sw} <span class="en">More</span><span class="tr">Çok</span></div>
+        </footer>
+      </article>`;
+    } catch (e) { /* keep fallback image */ }
+  })();
+</script>
+</body>
+</html>
