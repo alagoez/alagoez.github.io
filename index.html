@@ -55,15 +55,19 @@
     .avatar { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; }
     .top-right { display: flex; align-items: center; gap: 8px; }
     .reach {
+      background: #fff;
       padding: 0 14px; font-size: .75rem; line-height: 1rem; border: 1px solid #dfdfdf; height: 25px;
       display: flex; align-items: center; justify-content: center; font-weight: 500; border-radius: 32px;
       transition: border-color .3s ease-in-out;
     }
     .reach:hover { border-color: #bdbdbd; }
+    .top-right a.reach { width: 104px; }
+    html { scrollbar-gutter: stable; }
     .reach svg { width: 1em; height: 1em; margin-left: 2px; }
     .lang-btn { padding: 0 10px; gap: 4px; }
     .lang-btn span { color: #a3a3a3; transition: color .2s; }
-    html[data-lang="en"] .lang-btn .l-en, html[data-lang="tr"] .lang-btn .l-tr { color: #3a3a3a; font-weight: 700; }
+    html[data-lang="en"] .lang-btn .l-en, html[data-lang="tr"] .lang-btn .l-tr { color: #3a3a3a; }
+    .lang-btn span { font-weight: 700; }
 
     /* hero */
     .hero { padding-top: 1.25rem; }
@@ -75,6 +79,7 @@
     @media (min-width: 1280px) { .intro { max-width: 35rem; } }
 
     .tag {
+      background: #fff;
       margin-left: 4px; white-space: nowrap; display: inline; border: 1px solid #EBEBEB;
       font-size: 13px; border-radius: .375rem; padding: 3px 5px;
     }
@@ -90,8 +95,8 @@
 
     /* view switch: AI portfolio / mechatronics CV */
     html[data-view="ai"] .v-mech, html[data-view="mech"] .v-ai { display: none !important; }
-    .views { display: inline-flex; gap: 4px; margin-top: 14px; padding: 3px; border: 1px solid #ebebeb; border-radius: 32px; }
-    .views button { height: 25px; padding: 0 14px; border-radius: 32px; font-size: .75rem; font-weight: 500; color: #8a8a8a; transition: all .2s ease-in-out; }
+    .views { background: #fff; display: inline-flex; gap: 4px; margin-top: 14px; padding: 3px; border: 1px solid #ebebeb; border-radius: 32px; }
+    .views button { min-width: 0; height: 25px; padding: 0 14px; border-radius: 32px; font-size: .75rem; font-weight: 500; color: #8a8a8a; transition: all .2s ease-in-out; }
     .views button:hover { color: #3a3a3a; }
     html[data-view="ai"] .views [data-v="ai"], html[data-view="mech"] .views [data-v="mech"] { background: #3a3a3a; color: #fff; }
 

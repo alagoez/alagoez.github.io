@@ -201,6 +201,7 @@
   }, { passive: true });
 
   window.addEventListener("pointerdown", function (e) {
+    if (e.target.closest && e.target.closest("a, button, input, textarea, select, .pill, .tag")) return; // no waves when clicking controls
     var kind = 1 + Math.floor(Math.random() * 2), phase = Math.random() * Math.PI * 2, t = performance.now();
     [[0, 1], [WAVE_GAP, 0.55]].forEach(function (d) {
       waves = waves.slice(1 - MAX_WAVES);
